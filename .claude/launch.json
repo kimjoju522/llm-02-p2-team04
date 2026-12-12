@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "gongmyeong-prototype",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8731", "--directory", "01_웹시안"],
+      "port": 8731
+    },
+    {
+      "name": "manager-web",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["app/manager/server.py"],
+      "port": 5173
+    }
+  ]
+}

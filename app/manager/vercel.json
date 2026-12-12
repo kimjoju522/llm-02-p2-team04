@@ -1,0 +1,9 @@
+{
+  "framework": null,
+  "ignoreCommand": "git diff --quiet \"$VERCEL_GIT_PREVIOUS_SHA\" HEAD -- . ../../agents",
+  "installCommand": "",
+  "buildCommand": "mkdir -p public && cp index.html public/ && cp -r photos public/ && cp ../../agents/prompts.py prompts.py",
+  "outputDirectory": "public",
+  "rewrites": [{ "source": "/api/:route", "destination": "/api/index?route=:route" }],
+  "headers": [{ "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }]
+}

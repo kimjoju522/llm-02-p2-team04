@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공명 웹 진행 체크리스트</title>
+<style>
+:root{--ink:#231d18;--muted:#746a60;--line:#e0d6c8;--paper:#fffdf9;--soft:#f6f1e9;--red:#b8332a;--red-s:#f7e0dd;--green:#2f7a52;--green-s:#e0f0e7;--gold:#8a6410;--gold-s:#fbf0d3;--blue:#2f5f9e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#d9d2c7;color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;line-height:1.6;font-size:14px;word-break:keep-all;overflow-wrap:break-word}
+main{max-width:980px;margin:24px auto;background:var(--paper);padding:40px 44px;border-radius:8px}
+h1{font-size:27px;line-height:1.3;margin-bottom:6px}
+h2{font-size:19px;margin:30px 0 10px;padding-bottom:6px;border-bottom:3px solid var(--ink)}
+h3{font-size:15px;margin:18px 0 6px}
+p{margin:6px 0}
+ul{margin:6px 0 6px 20px}
+a{color:var(--blue)}
+.meta{color:var(--muted);font-size:12px}
+.box{background:var(--gold-s);border:1px solid #e3c36d;border-radius:10px;padding:10px 14px;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 4px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700;white-space:nowrap}
+td.s{white-space:nowrap;width:78px}
+td.n{white-space:nowrap;font-weight:700;width:42px}
+td.w{width:120px;color:var(--muted);font-size:12px}
+tr.done td{background:#f5faf6}
+tr.done td.t{color:#4c5750}
+.ck{display:inline-block;width:14px;height:14px;border:1.6px solid var(--ink);border-radius:3px;vertical-align:-2px;margin-right:4px;text-align:center;font-size:11px;line-height:11px;font-weight:800}
+.ck.on{background:var(--green);border-color:var(--green);color:#fff}
+.ck.half{background:var(--gold-s);border-color:var(--gold);color:var(--gold)}
+.star{color:var(--red);font-weight:800}
+.legend span{margin-right:16px;font-size:12px}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;border:1px solid var(--line);margin:10px 0 4px}
+.bar i{display:block}
+code{background:var(--soft);padding:0 4px;border-radius:4px;font-size:12px}
+@page{size:A4;margin:10mm}
+@media print{body{background:#fff;font-size:10.6px;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}main{max-width:none;margin:0;padding:0;border-radius:0}table{font-size:9.8px}th,td{padding:4px 6px}h2{margin-top:14px;break-after:avoid}h3{break-after:avoid}tr,.box{break-inside:avoid}.pb{break-before:page}code{font-size:.95em}td.w{font-size:inherit}}
+</style>
+</head>
+<body>
+<main>
+<h1>공명 웹 진행 체크리스트<br>한 일과 남은 일 (순서대로)</h1>
+<p class="meta">구분: 기획 · 기본 지침: 없음 · 진행: 초안 v1 · 최종 수정: 2026-12-10 23:34 · 최종 수정자: 김승희<br>
+목차: <a href="README.md">README.md</a> · 근거: <code>kimseunghee</code> 커밋 기록, 각 웹의 README, Vercel·Supabase 화면 확인 (2026-12-10)</p>
+
+<h2>요약</h2>
+<ul>
+<li><b>한 일 36개, 진행 중 3개, 남은 일 33개.</b> 운영 매니저 웹과 사용자 웹은 만들어져 Vercel에 올라가 있고, Supabase로 서로 연결돼 있습니다.</li>
+<li><b>바로 할 일 3가지:</b> 내 컴퓨터에만 있는 작업 올리기, 총괄 관리자 로그인 맞추기, 팀원 계정 만들기.</li>
+<li><b>가장 잘 빠뜨리는 것:</b> 개인정보처리방침 페이지가 아직 없습니다. 이름·연락처·주소를 받기 전에 꼭 있어야 합니다.</li>
+<li><b>팀이 먼저 정할 것:</b> 이 웹이 <b>시연용</b>인지 <b>실제 판매용</b>인지. 시연용이면 결제(C-5)와 사업자 정보(F-4)는 건너뜁니다.</li>
+</ul>
+<div class="bar" aria-label="진행 비율: 한 일 36, 진행 중 3, 남은 일 33"><i style="width:50%;background:var(--green)"></i><i style="width:4%;background:#e3c36d"></i><i style="width:46%;background:var(--red-s)"></i></div>
+<p class="legend"><span><span class="ck on">✓</span>한 일</span><span><span class="ck half">–</span>진행 중</span><span><span class="ck"></span>남은 일 (끝나면 직접 체크)</span><span><span class="star">★</span> 자주 빠뜨리는 것</span></p>
+<p><b>목차</b> · 1. 한 일 · 2. 진행 중 · 3. 남은 일 (A 바로 → B 기반 연결 → C 기능 → D 디자인 → E 내용 → F 법·신뢰 → G 운영 → H 검증·발표) · 4. 주소 모음</p>
+
+<h2>1. 한 일 (끝난 순서)</h2>
+
+<h3>① 저장소·DB 준비</h3>
+<table>
+<tr><th>상태</th><th>번호</th><th>한 일</th><th>결과</th></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">1</td><td class="t">Supabase 프로젝트 만들기, DB 처음 구조 보관</td><td>클래스·펀딩·신청 등 표 (<code>supabase/baseline</code>)</td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">2</td><td class="t">직원 권한·굿즈샵 표 만들기</td><td>직원, 상품, 주문, 문의 표와 보안 규칙</td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">3</td><td class="t">내 깃 저장소(<code>kimjoju522</code>)로 옮기고 <code>kimseunghee</code> 브랜치에만 올리기</td><td>예전 팀 저장소는 따로 둠</td></tr>
+</table>
+
+<h3>② 운영 매니저 웹 (직원용)</h3>
+<table>
+<tr><th>상태</th><th>번호</th><th>한 일</th><th>결과</th></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">4</td><td class="t">첫 시안: 메뉴, 직원 로그인, 확인·게시 흐름</td><td><code>app/manager</code></td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">5</td><td class="t">컴퓨터를 켜면 저절로 켜지게 (고정 주소)</td><td>항상 <code>localhost:5173</code></td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">6</td><td class="t">AI 연결: 에이전트 4개, 내 Claude·GPT 계정</td><td>내 컴퓨터에서 유료 AI 사용</td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">7</td><td class="t">사람 필터, 일정 정리 봇, 맥 알림</td><td>공명인별로 보기</td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">8</td><td class="t">대시보드 홈, API 연결 화면</td><td></td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">9</td><td class="t">여러 AI가 동시에 쓰고 가장 좋은 안 고르기</td><td>인스타 글 비교</td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">10</td><td class="t">Supabase 키를 내 컴퓨터에 저장, 연결 확인</td><td>Claude·GPT·Supabase 연결 성공</td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">11</td><td class="t">활동 모니터링과 저장 충돌 막기</td><td>누가 언제 무엇을 했는지 기록</td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">12</td><td class="t">직원 활동 기록 표 (DB)</td><td>총괄 관리자만 봄</td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">13</td><td class="t">공명 로고와 업무용 색 적용</td><td></td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">14</td><td class="t">역할 3개(총괄 관리자·공명 테스터·운영 매니저)와 계정 관리 화면</td><td>팀원 계정을 웹에서 만듦</td></tr>
+</table>
+
+<h3>③ 사용자 웹 (2030용)</h3>
+<table>
+<tr><th>상태</th><th>번호</th><th>한 일</th><th>결과</th></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">15</td><td class="t">첫 화면: 홈·성향 테스트·클래스·굿즈 보기</td><td><code>app/user</code></td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">16</td><td class="t">2027년 복 테스트로 바꾸기</td><td></td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">17</td><td class="t">접속자용 AI 복 이야기 (무료 AI)</td><td>키를 넣어야 켜짐 (B-1)</td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">18</td><td class="t">테스트 결과 저장, 통계에 실제 결과 표시</td><td>결과 종류만 저장, 이름은 안 남김</td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">19</td><td class="t">팀 디자인 v48(모던 한옥) 적용, 3D 한옥 첫 화면</td><td></td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">20</td><td class="t">로그인·회원가입 버튼, 카카오·네이버·구글 버튼, 이메일 인증 가입</td><td>버튼만 있음. 실제로 켜기는 B-4</td></tr>
+</table>
+
+<h3>④ 두 웹 연결 (Supabase)</h3>
+<table>
+<tr><th>상태</th><th>번호</th><th>한 일</th><th>결과</th></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">21</td><td class="t">굿즈 올리기 → 사용자 웹 굿즈샵, 주문 → 매니저 웹</td><td>주문 상태·송장이 손님 화면에 보임</td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">22</td><td class="t">문의하기와 문의 답변</td><td>답변이 손님의 ‘내 문의’에 보임</td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">23</td><td class="t">직원 계정 ‘내 주문’에 남의 주문이 보이던 것 고침</td><td></td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">24</td><td class="t">게시한 클래스·카드뉴스를 사용자 웹에 올리고 내리기</td><td>클래스 화면, 홈 ‘새 소식’</td></tr>
+</table>
+
+<h3>⑤ 배포·설정</h3>
+<table>
+<tr><th>상태</th><th>번호</th><th>한 일</th><th>결과</th></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">25</td><td class="t">Vercel 프로젝트 2개 만들고 배포</td><td>사용자 웹, 운영 매니저 웹</td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">26</td><td class="t">Vercel 운영 매니저 웹: 직원 로그인, 무료 AI 서버 함수</td><td></td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">27</td><td class="t">두 웹이 Vercel 설정 없이 Supabase에 바로 연결</td><td>공개 키만 코드에 둠</td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">28</td><td class="t">깃에 올리면 Vercel 배포와 DB 표 추가가 저절로 됨</td><td></td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">29</td><td class="t">Supabase에 내 계정을 총괄 관리자로 등록</td><td></td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">30</td><td class="t">Vercel에 비밀 키(<code>SUPABASE_SERVICE_ROLE_KEY</code>) 넣고 다시 배포</td><td>계정 관리 화면이 작동</td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">31</td><td class="t">Supabase 주소 설정 (Site URL, Redirect URLs)</td><td>확인 메일을 누르면 사용자 웹으로 돌아옴</td></tr>
+</table>
+
+<h3>⑥ 정리·조사</h3>
+<table>
+<tr><th>상태</th><th>번호</th><th>한 일</th><th>결과</th></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">32</td><td class="t">웹 제작 안내 문서 (가능 여부·비용·절차)</td><td><a href="공명_웹_제작_안내.pdf">공명_웹_제작_안내.pdf</a></td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">33</td><td class="t">대사투 페스티벌 웹 참고, 깃·Supabase·Vercel 연동 점검</td><td></td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">34</td><td class="t">유료 AI는 내 컴퓨터, Vercel은 무료 AI로 역할 정리</td><td>구독은 Vercel에서 못 씀</td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">35</td><td class="t">CONTRIBUTING.md 삭제와 참조 정리</td><td></td></tr>
+<tr class="done"><td class="s"><span class="ck on">✓</span>완료</td><td class="n">36</td><td class="t">한 일·남은 일 정리 (이 문서)</td><td></td></tr>
+</table>
+
+<h2>2. 진행 중</h2>
+<table>
+<tr><th>상태</th><th>할 일</th><th>지금</th><th>다음</th></tr>
+<tr><td class="s"><span class="ck half">–</span>진행 중</td><td>클래스 신청 받기 (신청·남은 자리·취소, 매니저 처리)</td><td>만들고 가짜 DB로 시험함. <b>내 컴퓨터에만 있음</b></td><td>A-1에서 올리기</td></tr>
+<tr><td class="s"><span class="ck half">–</span>진행 중</td><td>Claude 호출 오류 수정</td><td>고쳐서 실제로 답이 옴. <b>내 컴퓨터에만 있음</b></td><td>A-1에서 올리기</td></tr>
+<tr><td class="s"><span class="ck half">–</span>진행 중</td><td>예진님 굿즈 판매 페이지 4개를 상품 상세에 넣기</td><td>다른 창에서 미리보기만 함</td><td>확인 후 올리기</td></tr>
+</table>
+
+<h2 class="pb">3. 남은 일 (이 순서대로)</h2>
+<div class="box"><b>먼저 팀이 정하기:</b> 시연용인지, 실제 판매용인지. 시연용이면 C-5와 F-4는 건너뜁니다.</div>
+
+<h3>A. 바로 할 일</h3>
+<table>
+<tr><th>체크</th><th>번호</th><th>할 일</th><th>왜</th><th>누가</th></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">A-1</td><td>내 컴퓨터에만 있는 작업 올리기 (위 ‘진행 중’ 2개)</td><td>다른 창들이 같은 파일을 고치고 있어 늦을수록 겹침</td><td class="w">Claude</td></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">A-2</td><td>총괄 관리자 비밀번호 맞추기</td><td>지금 Vercel 매니저 웹 로그인이 안 됨</td><td class="w">나</td></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">A-3</td><td><code>계정 관리</code>에서 팀원 계정 만들기 (역할: 공명 테스터)</td><td>팀원이 들어와 시험하게</td><td class="w">나</td></tr>
+</table>
+
+<h3>B. 기반 연결 (무료 API 포함)</h3>
+<table>
+<tr><th>체크</th><th>번호</th><th>할 일</th><th>왜</th><th>누가</th></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">B-1</td><td>Gemini 무료 키 받기 → 내 컴퓨터와 Vercel 두 프로젝트에 넣고 다시 배포</td><td>지금 Vercel에서는 AI가 하나도 안 됨</td><td class="w">나 (키·6자리 코드), Claude (안내)</td></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">B-2</td><td>Groq 무료 키 (예비)</td><td>Gemini 한도가 차면 대신 씀</td><td class="w">나</td></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">B-3</td><td><span class="star">★</span> 가입 확인 메일 보내기 (Gmail SMTP, 앱 비밀번호)</td><td>무료 Supabase는 시간당 몇 통만 보냄</td><td class="w">나 (다른 창에서 진행 중)</td></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">B-4</td><td><span class="star">★</span> 카카오·네이버·구글 로그인 실제로 켜기</td><td>버튼만 있음. 각 회사에 앱 등록 필요</td><td class="w">나 + Claude</td></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">B-5</td><td>Vercel 주소에서 내 컴퓨터의 Claude·GPT 쓰기</td><td>주소 하나로 시뮬레이션</td><td class="w">Claude</td></tr>
+</table>
+
+<h3>C. 기능 마무리</h3>
+<table>
+<tr><th>체크</th><th>번호</th><th>할 일</th><th>왜</th><th>누가</th></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">C-1</td><td>할 일·기획 초안을 DB에 저장</td><td>지금은 각자 브라우저에만 있어 <b>팀원끼리 안 보임</b></td><td class="w">Claude</td></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">C-2</td><td><span class="star">★</span> 새 신청·주문·문의가 오면 메일 알림</td><td>매니저 웹을 안 열면 모름. “이틀 안에 연락” 약속</td><td class="w">Claude</td></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">C-3</td><td>인스타 자동 업로드</td><td>프로페셔널 계정, Meta 개발자 앱 필요</td><td class="w">나 + Claude</td></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">C-4</td><td>카카오 알림톡</td><td>사업자등록, 카카오 채널 필요</td><td class="w">나</td></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">C-5</td><td>결제 (토스페이먼츠 테스트 → 실제)</td><td>실제 결제는 사업자·가맹 심사 필요</td><td class="w">팀 결정</td></tr>
+</table>
+
+<h3>D. 디자인 (UI/UX)</h3>
+<table>
+<tr><th>체크</th><th>번호</th><th>할 일</th><th>왜</th><th>누가</th></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">D-1</td><td>사용자 웹 v48 디자인 확정</td><td>아직 바뀌는 중</td><td class="w">팀</td></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">D-2</td><td><span class="star">★</span> 신청·문의·내 주문·소식 화면을 v48에 맞추기</td><td>옛 디자인으로 만들어져 따로 놀 수 있음</td><td class="w">Claude</td></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">D-3</td><td><span class="star">★</span> 빈 화면, 오류, 불러오는 중 문구</td><td>“아무것도 없음”일 때 헤매지 않게</td><td class="w">Claude</td></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">D-4</td><td><span class="star">★</span> 휴대폰으로 끝까지 해 보기 (가입 → 신청 → 취소)</td><td>2030은 대부분 휴대폰으로 봄</td><td class="w">나 + Claude</td></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">D-5</td><td><span class="star">★</span> 글자 크기, 색 대비, 버튼 크기 (접근성)</td><td>연합회 직원 중 어르신도 씀</td><td class="w">Claude</td></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">D-6</td><td><span class="star">★</span> 3D 한옥 파일 무게 확인</td><td>휴대폰 데이터로 첫 화면이 늦게 뜰 수 있음</td><td class="w">Claude</td></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">D-7</td><td><span class="star">★</span> 카톡·인스타 공유 미리보기 그림, 탭 아이콘</td><td>링크에 그림이 없으면 덜 누름</td><td class="w">Claude</td></tr>
+</table>
+
+<h3>E. 내용 채우기</h3>
+<table>
+<tr><th>체크</th><th>번호</th><th>할 일</th><th>왜</th><th>누가</th></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">E-1</td><td>예시 클래스 → 실제 클래스 (일정·장소·가격)</td><td>지금은 대부분 “예시”</td><td class="w">팀 + 공명인</td></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">E-2</td><td>굿즈 나머지 종목, 사진 공개 허락</td><td>시안이 일부 종목뿐</td><td class="w">팀</td></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">E-3</td><td>종목 설명·복 문항 확정, 공명인 확인</td><td>사실과 다르면 신뢰를 잃음</td><td class="w">팀</td></tr>
+</table>
+
+<h3>F. 법·신뢰 (가장 잘 빠뜨림)</h3>
+<table>
+<tr><th>체크</th><th>번호</th><th>할 일</th><th>왜</th><th>누가</th></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">F-1</td><td><span class="star">★</span> <b>개인정보처리방침 페이지</b></td><td>이름·연락처·주소를 받으면 꼭 필요. <b>지금 없음</b></td><td class="w">Claude 초안 → 팀</td></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">F-2</td><td><span class="star">★</span> 이용약관, 취소·환불 규정</td><td>신청·주문을 받으면 필요</td><td class="w">Claude 초안 → 팀</td></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">F-3</td><td><span class="star">★</span> 하향주(술) 성인 확인, 만 14세 미만 가입</td><td>술 클래스와 어린 이용자</td><td class="w">팀 결정</td></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">F-4</td><td><span class="star">★</span> 판매하면 사업자 정보 표시</td><td>전자상거래법</td><td class="w">팀</td></tr>
+</table>
+
+<h3>G. 운영·점검</h3>
+<table>
+<tr><th>체크</th><th>번호</th><th>할 일</th><th>왜</th><th>누가</th></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">G-1</td><td><span class="star">★</span> 실제 DB로 처음부터 끝까지 시험하고 <code>[테스트]</code> 데이터 지우기</td><td>가짜 DB로만 확인한 기능이 많음</td><td class="w">나 + Claude</td></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">G-2</td><td><span class="star">★</span> Supabase 주 1회 접속</td><td>무료는 1주 안 쓰면 멈춤. 발표 직전에 꺼질 수 있음</td><td class="w">나</td></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">G-3</td><td><span class="star">★</span> 방문 통계</td><td>발표·검증 때 숫자가 필요</td><td class="w">Claude</td></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">G-4</td><td>팀원용 사용 설명서 한 장</td><td>팀원이 혼자 써 보게</td><td class="w">Claude</td></tr>
+</table>
+
+<h3>H. 검증·발표</h3>
+<table>
+<tr><th>체크</th><th>번호</th><th>할 일</th><th>왜</th><th>누가</th></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">H-1</td><td>2030 사용자 테스트, 설문</td><td>기획이 맞는지 증명</td><td class="w">팀</td></tr>
+<tr><td class="s"><span class="ck"></span></td><td class="n">H-2</td><td>시연 순서와 예비 화면 (인터넷이 끊길 때 대비)</td><td>시연 사고 방지</td><td class="w">팀 + Claude</td></tr>
+</table>
+
+<h2>4. 주소 모음</h2>
+<table>
+<tr><th>이름</th><th>주소</th><th>쓰는 곳</th></tr>
+<tr><td>운영 매니저 웹 (내 컴퓨터)</td><td><a href="http://localhost:5173">http://localhost:5173</a></td><td>유료 AI 시뮬레이션</td></tr>
+<tr><td>운영 매니저 웹 (Vercel)</td><td><a href="https://gongmyeong-manager.vercel.app">https://gongmyeong-manager.vercel.app</a></td><td>팀원·연합회 직원</td></tr>
+<tr><td>사용자 웹 (Vercel)</td><td><a href="https://gongmyeong-user.vercel.app">https://gongmyeong-user.vercel.app</a></td><td>2030 사용자</td></tr>
+<tr><td>깃 저장소</td><td><a href="https://github.com/kimjoju522/11m-02-p2-team04/tree/kimseunghee">github.com/kimjoju522/11m-02-p2-team04</a> (<code>kimseunghee</code>)</td><td>코드</td></tr>
+<tr><td>Supabase</td><td><a href="https://supabase.com/dashboard/project/taevlbxbydblvlosvpnd">supabase.com/dashboard/project/taevlbxbydblvlosvpnd</a></td><td>DB·로그인</td></tr>
+</table>
+
+<h2>변경 기록</h2>
+<table>
+<tr><th>버전</th><th>날짜</th><th>작성자</th><th>변경 내용과 이유</th></tr>
+<tr><td>v1</td><td>2026-12-10</td><td>김승희</td><td>처음 작성: 한 일과 남은 일을 순서대로 따라 할 수 있게</td></tr>
+</table>
+</main>
+</body>
+</html>
